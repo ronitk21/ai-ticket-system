@@ -3,6 +3,7 @@ import express from "express";
 import cors from "cors";
 import { PrismaClient } from "../prisma/generated/prisma/index.js";
 import { serve } from "inngest/express";
+import authRouter from "./routes/auth.route.js";
 
 dotenv.config();
 
@@ -23,5 +24,6 @@ app.get("/health", (req, res) => {
 });
 
 app.use("/api/inngest", serve({ client: inngest, functions }));
+app.use("/api/v1/auth", authRouter);
 
 app.listen(PORT, () => console.log(`Server is running on PORT:${PORT}`));
