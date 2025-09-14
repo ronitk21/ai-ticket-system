@@ -14,7 +14,7 @@ router.post("/sign-up", signUp);
 router.post("/sign-in", signIn);
 
 router.post("/logout", authentication, logOut);
-router.post("/users", authentication, getUsers);
-router.post("/update-user", authentication, updateUser);
+router.get("/users", authentication, getUsers);
+router.patch("/update-user", authentication, updateUser);
 
 export default router;
