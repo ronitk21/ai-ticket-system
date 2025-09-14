@@ -1,9 +1,11 @@
 import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
+
 import { PrismaClient } from "../prisma/generated/prisma/index.js";
 import { serve } from "inngest/express";
 import authRouter from "./routes/auth.route.js";
+import { inngest, functions } from "./inngest/client.js";
 
 dotenv.config();
 
