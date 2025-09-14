@@ -1,4 +1,5 @@
-import { prisma } from "../server.js";
+import { inngest } from "../inngest/client.js";
+import { prisma } from "../utils/prisma.js";
 import { signInSchema, signUpSchema } from "../utils/schema.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
@@ -44,6 +45,13 @@ export const signUp = async (req, res) => {
     }
 
     // TODO: Inngest Background Workers for Sending Welcome Mail
+
+    await inngest.send({
+      name: "user/signup",
+      data: {
+        email,
+      },
+    });
 
     const token = jwt.sign(
       { id: newUser.id, role: newUser.role },
@@ -119,11 +127,10 @@ export const signIn = async (req, res) => {
     });
   }
 };
+
 export const logOut = (req, res) => {
   return res.status(200).json({
     message:
       "Logout successfull, please clear token from frontend local storage.",
   });
 };
-export const getUsers = () => {};
-export const updateUser = () => {};
