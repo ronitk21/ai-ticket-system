@@ -5,7 +5,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 export const sendMail = async (email, subject, text) => {
   try {
     const { data, error } = await resend.emails.send({
-      from: "Ronit no-reply@mail.buildwithronit.xyz",
+      from: "Ronit <no-reply@mail.buildwithronit.xyz>",
       to: email,
       subject,
       html: text,
